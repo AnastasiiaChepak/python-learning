@@ -64,7 +64,7 @@ cd python-learning
 Install dependencies:
 
 ```bash
-pip install pytest requests pytest-cov
+python -m pip install -r requirements.txt
 ```
 
 Run all tests:
