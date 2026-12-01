@@ -132,6 +132,10 @@ def test_user_data(name, role):
     assert data["args"]["name"] == name
     assert data["args"]["role"] == role
 
+def test_user_data_from_conftest(user_data):
+    assert user_data["name"] == "Anastasiia"
+    assert user_data["role"] == "QA"
+    assert user_data["age"] == 26
 
 
 
