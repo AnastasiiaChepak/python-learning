@@ -1,0 +1,34 @@
+class LoginPage:
+    def __init__(self, page):
+        self.page = page
+
+    def open(self):
+        self.page.goto("https://the-internet.herokuapp.com/login")
+
+    def enter_username(self, username):
+        self.page.get_by_label("Username").fill(username)
+
+    def enter_password(self, password):
+        self.page.get_by_label("Password").fill(password)
+
+    def click_login(self):
+        self.page.get_by_role("button", name="Login").click()
+
+    def is_login_successful(self):
+        return self.page.get_by_text(
+            "You logged into a secure area!"
+        ).is_visible()
+
+    def is_login_error_visible(self):
+        return self.page.get_by_text(
+            "Your password is invalid!"
+        ).is_visible()
+    
+    def get_page_title(self):
+        return self.page.title()\
+    
+    def is_username_field_visible(self):
+        return self.page.get_by_label("Username").is_visible()
+
+    def is_password_field_visible(self):
+        return self.page.get_by_label("Password").is_visible()

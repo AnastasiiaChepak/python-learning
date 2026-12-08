@@ -1,28 +1,47 @@
+from pages.login_page import LoginPage
+
 def test_open_website(page):
     page.goto("https://example.com")
 
     assert page.title() == "Example Domain"
 
 def test_login(page):
-    page.goto("https://the-internet.herokuapp.com/login")
+    login_page = LoginPage(page)
 
-    page.get_by_label("Username").fill("tomsmith")
-    page.get_by_label("Password").fill("SuperSecretPassword!")
+    login_page.open()
+    login_page.enter_username("tomsmith")
+    login_page.enter_password("SuperSecretPassword!")
+    login_page.click_login()
 
-    page.get_by_role("button", name="Login").click()
-
-    assert page.get_by_text(
-        "You logged into a secure area!"
-    ).is_visible()
+    assert login_page.is_login_successful()
 
 def test_login_with_wrong_password(page):
-    page.goto("https://the-internet.herokuapp.com/login")
+    login_page = LoginPage(page)
 
-    page.get_by_label("Username").fill("tomsmith")
-    page.get_by_label("Password").fill("WrongPassword123")
+    login_page.open()
+    login_page.enter_username("tomsmith")
+    login_page.enter_password("WrongPassword123")
+    login_page.click_login()
 
-    page.get_by_role("button", name="Login").click()
+    assert login_page.is_login_error_visible()
 
-    assert page.get_by_text(
-        "Your password is invalid!"
-    ).is_visible()
+def test_login_page_title(page):
+    login_page = LoginPage(page)
+
+    login_page.open()
+
+    assert login_page.get_page_title() == "The Internet"
+
+def test_username_field_is_visible(page):
+    login_page = LoginPage(page)
+
+    login_page.open()
+
+    assert login_page.is_username_field_visible()
+
+def test_password_field_is_visible(page):
+    login_page = LoginPage(page)
+
+    login_page.open()
+
+    assert login_page.is_password_field_visible()
