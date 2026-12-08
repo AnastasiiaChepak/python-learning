@@ -45,3 +45,10 @@ def test_password_field_is_visible(page):
     login_page.open()
 
     assert login_page.is_password_field_visible()
+
+def test_login_heading_is_visible(page):
+    login_page = LoginPage(page)
+
+    login_page.open()
+
+    login_page.is_login_heading_visible()
