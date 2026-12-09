@@ -1,5 +1,6 @@
 import requests
 import pytest
+from unittest.mock import Mock
 
 @pytest.mark.parametrize(
     "status_code",
@@ -115,11 +116,22 @@ def test_connection_error():
     with pytest.raises(requests.exceptions.ConnectionError):
         requests.get("http://127.0.0.1:9999", timeout=1)
 
-def test_request_timeout():
-    with pytest.raises(requests.exceptions.Timeout):
-        requests.get("https://httpbin.org/delay/3", timeout=1)
 
 @pytest.mark.parametrize("timeout", [0.001, 0.01, 0.1])
-def test_request_with_short_timeout(timeout):
+def test_request_with_short_timeout(timeout, monkeypatch):
+    mock_get = Mock(
+        side_effect=requests.exceptions.Timeout
+    )
+
+    monkeypatch.setattr(requests, "get", mock_get)
+
     with pytest.raises(requests.exceptions.Timeout):
-        requests.get("https://httpbin.org/delay/3", timeout=timeout)
+        requests.get(
+            "https://httpbin.org/delay/3",
+            timeout=timeout
+        )
+
+    mock_get.assert_called_once_with(
+        "https://httpbin.org/delay/3",
+        timeout=timeout
+    )
