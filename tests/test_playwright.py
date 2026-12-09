@@ -13,7 +13,8 @@ def test_login(page):
     login_page.enter_password("SuperSecretPassword!")
     login_page.click_login()
 
-    assert login_page.is_login_successful()
+    login_page.assert_login_successful()
+    login_page.assert_secure_area_heading()
 
 def test_login_with_wrong_password(page):
     login_page = LoginPage(page)
@@ -23,7 +24,7 @@ def test_login_with_wrong_password(page):
     login_page.enter_password("WrongPassword123")
     login_page.click_login()
 
-    assert login_page.is_login_error_visible()
+    login_page.assert_login_error_visible()
 
 def test_login_page_title(page):
     login_page = LoginPage(page)

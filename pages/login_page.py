@@ -39,3 +39,26 @@ class LoginPage:
 
     def is_password_field_visible(self):
         return self.page.locator("#password").is_visible()
+
+    def assert_login_successful(self):
+        expect(
+            self.page.get_by_text(
+                "You logged into a secure area!"
+                )
+                ).to_be_visible()
+        
+    def assert_login_error_visible(self):
+        expect(
+            self.page.get_by_text("Your password is invalid!")
+            ).to_be_visible()
+        
+    def assert_secure_area_heading(self):
+        expect(
+            self.page.get_by_role(
+                "heading",
+                name="Secure Area",
+                exact=True
+                )
+                ).to_have_text("Secure Area")
+
+
